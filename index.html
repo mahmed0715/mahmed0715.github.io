@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mustak Ahmed · AI Engineer</title>
+<meta name="description" content="Mustak Ahmed — AI engineer and full-stack developer. Builds LLM features that run in production for doctors: verification, data cleaning, voice, RAG.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfbfa; --surface:#ffffff; --text:#16181d; --muted:#5b616e; --line:#e6e7ea;
+  --accent:#0f766e; --accent-soft:#e6f4f2; --chip:#f2f3f5;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1013; --surface:#15181d; --text:#e9eaee; --muted:#9aa1ad; --line:#262a31;
+    --accent:#2dd4bf; --accent-soft:#11302d; --chip:#1d2128;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1013; --surface:#15181d; --text:#e9eaee; --muted:#9aa1ad; --line:#262a31;
+  --accent:#2dd4bf; --accent-soft:#11302d; --chip:#1d2128;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+nav .brand{font-weight:700;color:var(--text)}
+nav ul{display:flex;gap:18px;list-style:none;font-size:14px}
+nav ul a{color:var(--muted)}
+nav ul a:hover{color:var(--text);text-decoration:none}
+@media (max-width:600px){nav ul{display:none}}
+
+header{padding:72px 0 48px}
+.kicker{font:500 13px/1 "JetBrains Mono",monospace;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.1;letter-spacing:-.02em;margin:14px 0 18px}
+.lead{font-size:18px;color:var(--muted);max-width:640px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:8px;font-weight:600;font-size:14px;border:1px solid var(--line);color:var(--text);background:var(--surface)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn.primary{color:#062a26}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#062a26}}
+.btn:hover{text-decoration:none;filter:brightness(1.05)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:44px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stat b{display:block;font-size:24px;letter-spacing:-.01em}
+.stat span{font-size:13px;color:var(--muted)}
+@media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+section{padding:44px 0;border-top:1px solid var(--line)}
+h2{font-size:13px;font-family:"JetBrains Mono",monospace;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:22px}
+h3{font-size:18px;line-height:1.35;margin-bottom:6px}
+p+p{margin-top:12px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:14px}
+.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px}
+.card ul{margin:10px 0 0 18px}
+.card li{margin:5px 0}
+.card li::marker{color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font:500 12px/1 "JetBrains Mono",monospace;background:var(--chip);color:var(--muted);padding:6px 8px;border-radius:6px}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:700px){.grid2{grid-template-columns:1fr}}
+.grid2 .card{margin:0}
+
+.skills{display:grid;grid-template-columns:160px 1fr;gap:12px 20px}
+.skills dt{font-weight:600}
+.skills dd{color:var(--muted)}
+@media (max-width:560px){.skills{grid-template-columns:1fr;gap:2px}.skills dd{margin-bottom:12px}}
+
+.timeline{list-style:none;border-left:2px solid var(--line);margin-left:6px}
+.timeline li{position:relative;padding:0 0 22px 22px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.timeline .when{font:500 13px "JetBrains Mono",monospace;color:var(--muted)}
+
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.theme{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#">Mustak Ahmed</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme" id="theme" aria-label="Switch light or dark theme">Theme</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<header>
+  <div class="kicker">AI Engineer · Full-stack · Rajshahi, Bangladesh</div>
+  <h1>I build LLM features that real people depend on every day.</h1>
+  <p class="lead">AI engineer with 10+ years in software. Since 2018 I have built and run <a href="https://eprescriptionapp.com">ePrescriptionApp</a>, a prescription and clinic platform used by hundreds of doctors. I add AI where it saves them time, and I build the checks that stop it from being wrong in a medical setting: models that must agree, human sign-off, and a log of every change.</p>
+  <div class="cta">
+    <a class="btn primary" href="#work">See my AI work</a>
+    <a class="btn" href="https://github.com/mahmed0715">GitHub</a>
+    <a class="btn" href="mailto:mahmed0715@gmail.com">Email</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>10+ yrs</b><span>shipping production software</span></div>
+    <div class="stat"><b>400+</b><span>doctors on the platform</span></div>
+    <div class="stat"><b>55,628</b><span>drug records in my data pipeline</span></div>
+    <div class="stat"><b>1,200+</b><span>commits to the main codebase</span></div>
+  </div>
+</header>
+
+<section id="about">
+  <h2>About</h2>
+  <p>I work across the whole stack: Node.js APIs, MongoDB, Redis, the browser front end, deployment and the Linux servers. Over the last few years most of my work has been AI: putting language models, vision models, speech and embeddings into a product that doctors and patients use every day.</p>
+  <p>What I care about most is reliability. A model in a clinic cannot make up a drug name or a price, so I design each AI feature around clear failure modes. The model proposes, rules or a second model check it, and a person approves anything that changes clinical data. I also know my users well. Most of them work in Bangla, use slow connections and print on pre-printed pads, and the AI has to work within those limits.</p>
+</section>
+
+<section id="work">
+  <h2>AI work in production</h2>
+
+  <div class="card">
+    <h3>Automatic doctor verification with a vision LLM</h3>
+    <div class="meta">ePrescriptionApp · Gemini</div>
+    <p>New doctors upload their registration certificate. A multimodal Gemini call reads the certificate and checks it against the sign-up details. The account is approved automatically only on a confident match. Anything else stays <em>pending</em> for a human. No account can be used before it is verified.</p>
+    <div class="tags"><span class="tag">Gemini vision</span><span class="tag">structured output</span><span class="tag">human-in-the-loop</span></div>
+  </div>
+
+  <div class="card">
+    <h3>Cleaning a medicine catalogue with LLMs</h3>
+    <div class="meta">ePrescriptionApp · Gemini, NVIDIA NIM, rule engine</div>
+    <ul>
+      <li>Finds the generic name for brand medicines using <b>several independent model rounds that must all agree</b> (three agreeing answers), which guards against hallucination. Rows the models disagree on go to human review.</li>
+      <li>Wrote one rule for spotting the same medicine written twice. It handles typos, odd spacing and units (<code>2. 5 mg</code>, <code>40,000 IU</code>, <code>Tabb.</code>). Merges keep every dose a doctor has used.</li>
+      <li>A weekly crawler checks four national drug registers (55,628 products) and <b>only proposes</b> changes. An operator approves them. Prices come from 26,742 official records and are never generated by a model.</li>
+    </ul>
+    <div class="tags"><span class="tag">LLM ensembles</span><span class="tag">data quality</span><span class="tag">crawling</span><span class="tag">MongoDB</span></div>
+  </div>
+
+  <div class="card">
+    <h3>Voice and multilingual features</h3>
+    <div class="meta">ePrescriptionApp · speech, TTS, Bangla</div>
+    <ul>
+      <li>Patients can leave voice notes when they book, and doctors listen to them before the visit.</li>
+      <li>Patient-facing advice is printed in Unicode Bangla, while doctors review an English version. Each part of the prescription has its own language setting.</li>
+      <li>Built a demo-video engine. It drives the real app with Playwright and adds Bangla AI voice-over, so product videos come from code rather than manual screen recording.</li>
+    </ul>
+    <div class="tags"><span class="tag">TTS</span><span class="tag">Playwright</span><span class="tag">i18n</span><span class="tag">Python</span></div>
+  </div>
+
+  <div class="card">
+    <h3>Working with several model providers</h3>
+    <div class="meta">Gemini · OpenAI · NVIDIA NIM</div>
+    <p>I have shipped features on more than one provider and dealt with the practical problems: model IDs being retired, providers without guided JSON, model lists that do not match what is actually served, and rate limits. Every AI call has a fallback path, and failures are logged separately from successful runs, so cost and quality stay visible.</p>
+    <div class="tags"><span class="tag">fallbacks</span><span class="tag">cost tracking</span><span class="tag">observability</span></div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Other projects</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Voice consultation → treatment plan (RAG)</h3>
+      <div class="meta">Prototype · Express, AssemblyAI, Gemini, Pinecone</div>
+      <p>A doctor records the consultation. The audio is transcribed, a Gemini model drafts a structured treatment plan, and similar past cases are pulled from a Pinecone vector index (Gemini embeddings) to ground the draft.</p>
+      <div class="tags"><span class="tag">RAG</span><span class="tag">embeddings</span><span class="tag">speech-to-text</span></div>
+    </div>
+    <div class="card">
+      <h3>Disease template library</h3>
+      <div class="meta">ePrescriptionApp</div>
+      <p>833 disease templates organised for 20+ specialties, from eye to veterinary to homeopathy (2,460 remedies). Each specialty sees only its own data. Templates are shared by reference, so a doctor's own prescriptions are never overwritten.</p>
+      <div class="tags"><span class="tag">data modelling</span><span class="tag">multi-tenant</span></div>
+    </div>
+    <div class="card">
+      <h3>Video consultations and patient app</h3>
+      <div class="meta">ePrescriptionApp</div>
+      <p>Video visits (Jitsi and Daily.co) with talk-time billing, a patient portal, and an Android app built as a Trusted Web Activity. Includes a payments ledger with weekly doctor payouts.</p>
+      <div class="tags"><span class="tag">WebRTC</span><span class="tag">payments</span><span class="tag">Android TWA</span></div>
+    </div>
+    <div class="card">
+      <h3>AI-assisted engineering</h3>
+      <div class="meta">Workflow</div>
+      <p>I use coding agents every day on a large legacy codebase. I keep a knowledge graph of the code, run browser-based visual checks at seven screen widths, and test against read-only copies of production data before any change ships.</p>
+      <div class="tags"><span class="tag">agents</span><span class="tag">knowledge graphs</span><span class="tag">testing</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>AI / ML</dt><dd>LLM application design, prompt design, multimodal (vision) models, embeddings and RAG, vector databases (Pinecone), speech-to-text and TTS, model ensembles and evaluation, human-in-the-loop review</dd>
+    <dt>Models &amp; APIs</dt><dd>OpenAI, Anthropic (Claude), Google Gemini, NVIDIA NIM, AssemblyAI, LangChain, n8n</dd>
+    <dt>Backend</dt><dd>Node.js, TypeScript, Express, NestJS, GraphQL, microservices, WebSocket, WebRTC, MongoDB, PostgreSQL, MySQL, Redis</dd>
+    <dt>Frontend</dt><dd>React, Next.js, React Native, Angular, Vue.js, Electron.js, PWA</dd>
+    <dt>Cloud &amp; tooling</dt><dd>AWS (Lambda, EC2, S3), GCP, Azure, Docker, CI/CD, Linux, Python, Playwright, Puppeteer</dd>
+    <dt>Languages</dt><dd>Bangla (native), English (B2, upper intermediate)</dd>
+  </dl>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <ul class="timeline">
+    <li>
+      <div class="when">Sep 2026 — present</div>
+      <h3>Senior Backend AI Engineer, 1web.com inc</h3>
+      <p>Node.js and Nest.js services for AI features, LLM integration and RAG pipelines for enterprise knowledge retrieval, and low-latency streaming of AI responses.</p>
+    </li>
+    <li>
+      <div class="when">Aug 2018 — present</div>
+      <h3>Founder &amp; Lead Engineer, ePrescriptionApp</h3>
+      <p>Designed, built and run the whole platform: prescription pad, appointments, patient portal, video visits, billing, and the AI features above. I own product, engineering, data and deployment.</p>
+    </li>
+    <li>
+      <div class="when">Jun 2025 — Aug 2026</div>
+      <h3>Senior Front-end Engineer, US-based company</h3>
+      <p>Enterprise application in React and Next.js; code reviews and UX improvements.</p>
+    </li>
+    <li>
+      <div class="when">Jun 2024 — Apr 2025</div>
+      <h3>Senior Full-stack Engineer, Liberate Labs</h3>
+      <p>Multi-agent RAG system with server-sent events for an edtech platform; Nest.js and MySQL for a US car-repair management platform; AWS and CI/CD.</p>
+    </li>
+    <li>
+      <div class="when">Feb 2024 — Jun 2024</div>
+      <h3>Senior Full-stack Engineer, AISeo</h3>
+      <p>AI-driven applications on Node.js, React and Next.js with the OpenAI and Anthropic APIs, on GCP and Firebase.</p>
+    </li>
+    <li>
+      <div class="when">Jan 2021 — Jun 2023</div>
+      <h3>Senior Full-stack Engineer, Venturas</h3>
+      <p>Microservices in Nest.js, Express and TypeScript on AWS; CRM and property management systems for a Japan-based real estate company.</p>
+    </li>
+    <li>
+      <div class="when">Aug 2019 — Jan 2021</div>
+      <h3>React Developer, Plant-for-the-Planet</h3>
+      <p>Tree Counter app in React and React Native, with an international team based in Germany.</p>
+    </li>
+    <li>
+      <div class="when">Jan 2016 — Aug 2019</div>
+      <h3>JavaScript Developer, Billionbases (Stanome)</h3>
+      <p>DNA analysis web app for scientists, built with AngularJS and AWS Lambda.</p>
+    </li>
+  </ul>
+</section>
+
+<section id="education">
+  <h2>Education &amp; achievements</h2>
+  <div class="card">
+    <h3>B.Sc. in Computer Science and Engineering</h3>
+    <div class="meta">Rajshahi University of Engineering and Technology (RUET)</div>
+    <p>Thesis: English-to-Bengali speech synthesis using the Google Speech API — my first speech and language project.</p>
+    <ul>
+      <li>1st prize, CSE Programming Contest at RUET</li>
+      <li>3rd position, Asian University Programming Contest</li>
+      <li>ACM ICPC participant</li>
+      <li>Certified: Turing, Micro1 (Full Stack), MANGTAS (Full Stack), HackerRank (JavaScript)</li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>I am looking for an AI engineer role where I can ship LLM features to real users and own them end to end.</p>
+  <div class="cta">
+    <a class="btn primary" href="mailto:mahmed0715@gmail.com">mahmed0715@gmail.com</a>
+    <a class="btn" href="https://github.com/mahmed0715">GitHub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">© <span id="y"></span> Mustak Ahmed</div>
+</footer>
+
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+(function(){
+  var root = document.documentElement, KEY = 'theme';
+  try { var t = localStorage.getItem(KEY); if (t) root.setAttribute('data-theme', t); } catch(e){}
+  document.getElementById('theme').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem(KEY, next); } catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
